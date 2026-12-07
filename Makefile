@@ -88,7 +88,8 @@ CFLAGS += -DREVISION=\"$(GIT_REVISION)\"
 # default settings
 use_libchdr ?= 1
 ifeq "$(ARCH)" "arm"
-use_cyclone ?= 1
+use_cyclone ?= 0
+use_musashi ?= 1
 use_drz80 ?= 0
 use_cz80 ?= 1
 use_sh2drc ?= 1
@@ -103,7 +104,8 @@ asm_mix ?= 1
 asm_32xdraw ?= 1
 asm_32xmemory ?= 1
 else
-use_fame ?= 1
+use_fame ?= 0
+use_musashi ?= 1
 use_cz80 ?= 1
 ifneq (,$(filter x86% i386% i686% mips% aarch% riscv% powerpc% ppc%, $(ARCH)))
 use_sh2drc ?= 1
