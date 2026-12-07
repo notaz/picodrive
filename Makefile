@@ -88,8 +88,7 @@ CFLAGS += -DREVISION=\"$(GIT_REVISION)\"
 # default settings
 use_libchdr ?= 1
 ifeq "$(ARCH)" "arm"
-use_cyclone ?= 0
-use_musashi ?= 1
+use_cyclone ?= 1
 use_drz80 ?= 0
 use_cz80 ?= 1
 use_sh2drc ?= 1
