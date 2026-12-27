@@ -185,11 +185,14 @@ static void convert_pal555(int invert_prio)
 // run length mode
 #define do_line_rl(pd, p32x, pmd, offs, pmd_draw_code)            \
 {                                                                 \
+  /* RLE reads wrap within the selected 128 KiB framebuffer. */   \
+  unsigned int pos = (unsigned int)(p32x - dram);                 \
   short len = offs, t;                                            \
   int i;                                                          \
-  for (i = 320; i > 0; p32x++) {                                  \
-    t = pal[*p32x & 0xff];                                        \
-    len += (*p32x >> 8) + 1;                                      \
+  for (i = 320; i > 0; pos++) {                                   \
+    unsigned short run = dram[pos & 0xffff];                      \
+    t = pal[run & 0xff];                                          \
+    len += (run >> 8) + 1;                                        \
     for (; len > 0 && i > 0; len--, i--, pd++, pmd++) {           \
       if ((*pmd & 0x3f) == mdbg || (t & PXPRIO))                  \
         *pd = t;                                                  \
